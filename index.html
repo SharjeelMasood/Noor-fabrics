@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor Fabrics · complete demo</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f8f4f0;
+            color: #2d2a27;
+            line-height: 1.5;
+        }
+
+        :root {
+            --cream: #f7f0e9;
+            --sand: #e0d4c8;
+            --taupe: #8d7f73;
+            --deep-teal: #1e4f55;
+            --gold: #c9aa7c;
+            --charcoal: #2c302e;
+            --white: #ffffff;
+            --shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        section {
+            animation: fadeSlide 0.8s ease-out forwards;
+        }
+
+        .product-card,
+        .category-card,
+        .review-card,
+        .blog-card {
+            transition: all 0.3s ease;
+            animation: fadeSlide 0.6s ease-out;
+        }
+
+        .product-card:hover,
+        .category-card:hover,
+        .review-card:hover,
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(30, 79, 85, 0.2);
+        }
+
+        .btn {
+            background: var(--deep-teal);
+            color: white;
+            padding: 0.9rem 2.5rem;
+            border: none;
+            font-size: 1.1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .btn:hover {
+            background: #153f44;
+            transform: scale(1.05);
+            animation: none;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 450;
+            color: var(--deep-teal);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            color: var(--taupe);
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            color: var(--deep-teal);
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            display: none;
+            background: var(--white);
+            padding: 1.5rem;
+            border-top: 1px solid var(--sand);
+        }
+
+        .mobile-nav a {
+            display: block;
+            padding: 1rem;
+            text-decoration: none;
+            color: var(--charcoal);
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .mobile-nav a:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 800px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .mobile-nav.open {
+                display: block;
+            }
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(120deg, #fcf7f2 0%, #f0e7de 100%);
+            padding: 4rem 0;
+            border-radius: 0 0 4rem 4rem;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-content h2 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            color: var(--deep-teal);
+            line-height: 1.1;
+        }
+
+        .hero-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 2.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s ease;
+        }
+
+        .hero-img:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-img img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Section styling */
+        section {
+            padding: 4.5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--deep-teal);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .section-sub {
+            color: var(--taupe);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            border-left: 5px solid var(--gold);
+            padding-left: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Categories */
+        .categories-wrapper {
+            background: #f0e7dd;
+            border-radius: 3rem;
+            padding: 3rem 0;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.8rem;
+        }
+
+        .category-card {
+            background: var(--white);
+            padding: 2.5rem 1.5rem;
+            border-radius: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .category-card i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.3rem;
+            color: var(--deep-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            color: var(--taupe);
+            font-size: 0.95rem;
+        }
+
+        .category-card:hover {
+            background: var(--deep-teal);
+            transform: translateY(-8px);
+        }
+
+        .category-card:hover i,
+        .category-card:hover h3,
+        .category-card:hover p {
+            color: white;
+        }
+
+        /* Product grid - 4 columns */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .product-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--deep-teal);
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        /* About section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-content {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .about-content i {
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.5;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin: 1.5rem 0;
+        }
+
+        .about-img {
+            border-radius: 2rem;
+            overflow: hidden;
+            height: 400px;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Blog section - chota sa */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .blog-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-content h4 {
+            font-size: 1.2rem;
+            color: var(--deep-teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-content p {
+            color: var(--taupe);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Google Reviews Section */
+        .reviews-section {
+            background: linear-gradient(135deg, #f8f4f0 0%, #ece3d9 100%);
+            border-radius: 3rem;
+            padding: 3rem 0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .review-stars {
+            color: #ffb83b;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #4a4a4a;
+            line-height: 1.6;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reviewer-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--sand);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .reviewer-info h4 {
+            color: var(--deep-teal);
+            font-size: 1.1rem;
+        }
+
+        .reviewer-info p {
+            color: var(--taupe);
+            font-size: 0.9rem;
+        }
+
+        .google-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            background: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 3rem;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: var(--shadow);
+        }
+
+        .google-badge i {
+            font-size: 2rem;
+            color: #4285f4;
+        }
+
+        .google-badge span {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        /* Testimonials - Kind Words Section */
+        .testimonial-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: #4a4a4a;
+        }
+
+        .testimonial-card strong {
+            color: var(--deep-teal);
+            display: block;
+            margin-top: 1rem;
+        }
+
+        /* Featured section */
+        .featured {
+            background: var(--deep-teal);
+            color: white;
+            text-align: center;
+            padding: 4rem;
+            border-radius: 3rem;
+        }
+
+        .featured h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured .btn {
+            background: var(--gold);
+            color: var(--deep-teal);
+        }
+
+        /* Eco section */
+        .eco-section {
+            background: #e5d9ce;
+            padding: 3rem;
+            border-radius: 3rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Instagram section */
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .insta-item {
+            height: 200px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .insta-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .insta-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .insta-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 79, 85, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .insta-item:hover .insta-overlay {
+            opacity: 1;
+        }
+
+        .insta-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Contact form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--sand);
+            border-radius: 2rem;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 170, 124, 0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1d3b3f;
+            color: #ddd;
+            padding: 4rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--sand);
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .quick-links a {
+            display: block;
+            color: #bbb;
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .quick-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3e5a5f;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: #aaa;
+        }
+
+        /* Images - BILKUL WAISE HI RAKHA HAI JESA AAP NE LAGAYA */
+        .img1 {
+            background-image: url('https://cdn.shopify.com/s/files/1/0527/4271/7638/files/Benefits-of-merini-wool_1024x1024.jpg?v=1613821353');
+        }
+
+        .img2 {
+            background-image: url('https://cdn.shopify.com/s/files/1/0345/0365/5561/files/pink_silk_twill_fabric_with_elegant_folds_and_a_subtle_diagonal_weave_pattern.png?v=1755787810');
+        }
+
+        .img3 {
+            background-image: url('https://www.dynastyfabrics.com/cdn/shop/files/JEANS_Percentage_6068f60c-3048-40e8-83ea-b37270909b62.jpg?v=1764741029&width=1445');
+        }
+
+        .img4 {
+            background-image: url('https://stofogstil.b-cdn.net/media/84/c1/76/1759314234/780700_pack_124173.jpg?width=3000');
+        }
+
+        .img5 {
+            background-image: url('https://cdn.shopify.com/s/files/1/1150/2764/files/What-is-Cashmere-Wool_1024x1024.jpg?v=1661748474');
+        }
+
+        .img6 {
+            background-image: url('https://www.sartorbohemia.com/data/tmp/105/2/52482_105.jpg');
+        }
+
+        .img7 {
+            background-image: url('https://umarposhak.pk/cdn/shop/files/Winter_Luxe_by_MARIA.B_Embroidered_Velvet_Collection_2025_D5_35e06441-1ac9-4ad4-b748-af58ffb53413.webp?v=1763031981');
+        }
+
+        .img8 {
+            background-image: url('https://www.arfariwaj.com/cdn/shop/files/1_5a58a490-d80b-434c-97de-975ff23820f1.jpg?v=1765577182');
+        }
+
+        .img9 {
+            background-image: url('/clothes.html/imgs/about.png');
+        }
+
+        .img10 {
+            background-image: url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=700');
+        }
+
+        /* reviewer images */
+        .reviewer1 {
+            background-image: url('https://images.unsplash.com/photo-1494790108777-286ad345bece?w=100');
+        }
+
+        .reviewer2 {
+            background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100');
+        }
+
+        .reviewer3 {
+            background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100');
+        }
+
+        /* ========== RESPONSIVE FIXES ========== */
+        
+        /* Large devices (laptops/desktops) */
+        @media (max-width: 1200px) {
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Medium devices (landscape tablets) */
+        @media (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .instagram-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            /* Kind words section responsive */
+            .product-grid[style*="grid-template-columns: repeat(3,1fr)"] {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        /* Small devices (portrait tablets and large phones) */
+        @media (max-width: 768px) {
+            .cat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .instagram-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Kind words section - 1 column on mobile */
+            .product-grid[style*="grid-template-columns: repeat(3,1fr)"] {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .eco-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+            
+            .contact-form {
+                padding: 2rem;
+            }
+            
+            .featured {
+                padding: 2rem;
+            }
+            
+            .featured h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Extra small devices (small phones) */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 0.7rem 1.8rem;
+                font-size: 1rem;
+            }
+            
+            .category-card {
+                padding: 1.5rem 1rem;
+            }
+            
+            .category-card i {
+                font-size: 2.5rem;
+            }
+            
+            .category-card h3 {
+                font-size: 1.1rem;
+            }
+            
+            .about-content {
+                padding: 1.5rem;
+            }
+            
+            .about-content p {
+                font-size: 1rem;
+            }
+            
+            .blog-content h4 {
+                font-size: 1.1rem;
+            }
+            
+            .review-card {
+                padding: 1.5rem;
+            }
+            
+            .google-badge {
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .quick-links a {
+                text-align: center;
+            }
+        }
+        
+        /* Fix for kind words section - ensures it stacks properly */
+        .kind-words-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .kind-words-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .kind-words-grid {
+                grid-template-columns: 1fr;
+            }
+            .social-links{
+                justify-content: start;
+            }
+            .quick-links a {
+                
+                text-align: start;
+            }
+            .footer-grid {
+text-align: start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <h1>NOOR FABRICS</h1>
+                <span>since 1988 · textile studio</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Collection</a>
+                <a href="#">About</a>
+                <a href="#">Studio</a>
+                <a href="#">Journal</a>
+                <a href="#">Contact</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#">Home</a>
+            <a href="#">Collection</a>
+            <a href="#">About</a>
+            <a href="#">Studio</a>
+            <a href="#">Journal</a>
+            <a href="#">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h2>fabric that<br>breathes</h2>
+                    <p style="margin: 1.5rem 0; font-size: 1.2rem;">Premium textiles, custom tailoring & modern heritage
+                        — feel the dimension.</p>
+                    <a href="#" class="btn">explore lookbook</a>
+                </div>
+                <div class="hero-img">
+                    <img src="/clothes.html/imgs/ChatGPT Image Feb 21, 2026, 12_35_00 PM.png" alt="fabric">
+                </div>
+            </div>
+        </section>
+
+        <!-- New Textures - 8 products (4 upper + 4 neechy) -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">new textures</h2>
+                <div class="section-sub">woven · winter '25</div>
+
+                <!-- Pehli 4 products -->
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-img img1"></div>
+                        <div class="product-info">
+                            <h3>merino wool</h3>
+                            <p>charcoal heather</p><span class="price">$129</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img img2"></div>
+                        <div class="product-info">
+                            <h3>silk twill</h3>
+                            <p>dusty rose</p><span class="price">$219</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img img3"></div>
+                        <div class="product-info">
+                            <h3>linen slub</h3>
+                            <p>natural ecru</p><span class="price">$89</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img img4"></div>
+                        <div class="product-info">
+                            <h3>organic cotton</h3>
+                            <p>indigo yarn-dye</p><span class="price">$74</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agli 4 products (neechy wali) -->
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-img img5"></div>
+                        <div class="product-info">
+                            <h3>cashmere blend</h3>
+                            <p>warm camel</p><span class="price">$299</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img img6"></div>
+                        <div class="product-info">
+                            <h3>linen cotton</h3>
+                            <p>stone grey</p><span class="price">$79</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img img7"></div>
+                        <div class="product-info">
+                            <h3>velvet luxe</h3>
+                            <p>deep wine</p><span class="price">$189</span>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-img img8"></div>
+                        <div class="product-info">
+                            <h3>chambray</h3>
+                            <p>washed blue</p><span class="price">$69</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <div class="categories-wrapper">
+            <div class="container">
+                <h2 class="section-title">categories</h2>
+                <div class="cat-grid">
+                    <div class="category-card">
+                        <i class="fas fa-tshirt"></i>
+                        <h3>ready-to-wear</h3>
+                        <p>curated collection</p>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-ruler"></i>
+                        <h3>by the meter</h3>
+                        <p>fabric on demand</p>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-gem"></i>
+                        <h3>bridal luxe</h3>
+                        <p>silks & velvets</p>
+                    </div>
+                    <div class="category-card">
+                        <i class="fas fa-home"></i>
+                        <h3>home textiles</h3>
+                        <p>linens & drapes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Noor -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">about Noor</h2>
+                <div class="about-grid">
+                    <div class="about-content">
+                        <i class="fas fa-quote-right"></i>
+                        <p>Noor Fabrics began with a single handloom in Lahore. Three decades later, we collaborate with
+                            master weavers across the globe, yet every yard tells a story of patience, premium natural
+                            fibers, and dye techniques passed down for generations. We don't just sell fabric — we
+                            preserve dimension.</p>
+                        <p><strong>— Amina Noor, founder</strong></p>
+                    </div>
+                    <div class="about-img">
+                        <img src="/clothes.html/imgs/about.png"
+                            alt="craftsmanship">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- From the studio (blog section - chota sa) -->
+        <section style="background: #f0e7dd;">
+            <div class="container">
+                <h2 class="section-title">from the studio</h2>
+                <div class="section-sub">behind the scenes</div>
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <div class="blog-img img5"></div>
+                        <div class="blog-content">
+                            <h4>natural dyeing workshop</h4>
+                            <p>learning the art of indigo and madder with master dyers from rural punjab.</p>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-img img6"></div>
+                        <div class="blog-content">
+                            <h4>weaver stories: Fatima</h4>
+                            <p>third generation weaver keeping the handloom tradition alive in multan.</p>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-img img7"></div>
+                        <div class="blog-content">
+                            <h4>behind the loom</h4>
+                            <p>a rare look at how our signature jamawar fabric is created.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Google Reviews Section -->
+        <section class="reviews-section">
+            <div class="container">
+                <h2 class="section-title">what our customers say</h2>
+                <div class="section-sub">real reviews from google</div>
+
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">"Absolutely love the quality of fabric I ordered for my wedding dress.
+                            The silk was pure and the color was exactly as shown. Will definitely order again!"</p>
+                        <div class="reviewer">
+                            <div class="reviewer-img reviewer1"></div>
+                            <div class="reviewer-info">
+                                <h4>Sarah Ahmed</h4>
+                                <p>2 weeks ago</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">"Best fabric store in town! The staff is knowledgeable and helped me
+                            choose the perfect linen for my summer collection. Highly recommended."</p>
+                        <div class="reviewer">
+                            <div class="reviewer-img reviewer2"></div>
+                            <div class="reviewer-info">
+                                <h4>Imran Khan</h4>
+                                <p>1 month ago</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">"Been buying from Noor Fabrics for 5 years now. Their cotton voile is
+                            unmatched. Fast shipping and great customer service every single time."</p>
+                        <div class="reviewer">
+                            <div class="reviewer-img reviewer3"></div>
+                            <div class="reviewer-info">
+                                <h4>Zara Malik</h4>
+                                <p>3 weeks ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="google-badge">
+                    <i class="fab fa-google"></i>
+                    <span>4.9 ★ (128+ reviews)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kind words (existing testimonials) - RESPONSIVE FIX APPLIED -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">kind words</h2>
+                <div class="product-grid kind-words-grid" style="grid-template-columns: repeat(3,1fr);">
+                    <div class="testimonial-card">
+                        <p>"I sourced all bridal fabric from Noor — raw silk was exquisite."<br><strong>— Amina
+                                S.</strong></p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"They custom-wove my design, high quality and prompt."<br><strong>— Rajiv M.</strong></p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"The cotton voile is dreamy, perfect for summer."<br><strong>— Lina K.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ikat limited -->
+        <div class="container">
+            <div class="featured">
+                <h2>ikat limited · 3D weave</h2>
+                <a href="#" class="btn">explore</a>
+            </div>
+        </div>
+
+        <!-- Weave journal -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">the weave journal</h2>
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <div class="blog-img img2"></div>
+                        <div class="blog-content">
+                            <h4>silk care 101</h4>
+                            <p>how to maintain your silk fabrics for generations.</p>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-img img3"></div>
+                        <div class="blog-content">
+                            <h4>color of the year</h4>
+                            <p>deep teal is taking over fashion runways.</p>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-img img4"></div>
+                        <div class="blog-content">
+                            <h4>meet the dyer</h4>
+                            <p>conversation with Ustad Rahim, indigo master.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Eco-conscious section (fixed) -->
+        <div class="container">
+            <div class="eco-section">
+                <i class="fas fa-leaf" style="font-size: 4rem; color: var(--deep-teal);"></i>
+                <div>
+                    <h2 style="color: var(--deep-teal); font-size: 2rem;">eco-conscious fibres</h2>
+                    <p style="color: var(--charcoal); font-size: 1.1rem;">organic, low-impact, plastic-free packaging.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- @NoorFabrics Instagram section -->
+        <section>
+            <div class="container">
+                <h2 class="section-title">@NoorFabrics</h2>
+                <div class="section-sub">follow us for daily inspiration</div>
+                <div class="instagram-grid">
+                    <div class="insta-item">
+                        <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=400" alt="instagram 1">
+                        <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=400" alt="instagram 2">
+                        <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="https://img.drz.lazcdn.com/static/pk/p/a250426c5a1f9513f7267c9fd7209724.jpg_720x720q80.jpg_.webp" alt="instagram 3">
+                        <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
+                    </div>
+                    <div class="insta-item">
+                        <img src="https://images.unsplash.com/photo-1582418702059-97ebafb35d09?w=400" alt="instagram 4">
+                        <div class="insta-overlay"><i class="fab fa-instagram"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bespoke service -->
+        <section style="text-align: center;">
+            <div class="container">
+                <h2 class="section-title">bespoke service</h2>
+                <a href="#" class="btn">schedule visit</a>
+            </div>
+        </section>
+
+        <!-- Contact form -->
+        <section style="background: #f0e7dd;">
+            <div class="container">
+                <h2 class="section-title" style="text-align: center;">contact us</h2>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group"><input type="text" placeholder="your name"></div>
+                        <div class="form-group"><input type="email" placeholder="email address"></div>
+                        <div class="form-group"><input type="text" placeholder="subject"></div>
+                        <div class="form-group"><textarea rows="5"
+                                placeholder="tell us about your fabric dreams..."></textarea></div>
+                        <button type="submit" class="btn" style="width: 100%;">send message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="color: white;">Noor Fabrics</h3>
+                    <p>textile atelier & clothing studio — authentic materials.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="quick-links">
+                    <h4 style="color: var(--sand);">Quick links</h4>
+                    <a href="#">search fabric</a>
+                    <a href="#">size guide</a>
+                    <a href="#">shipping</a>
+                    <a href="#">returns</a>
+                </div>
+                <div class="quick-links">
+                    <h4 style="color: var(--sand);">Collections</h4>
+                    <a href="#">new arrivals</a>
+                    <a href="#">best sellers</a>
+                    <a href="#">bridal edit</a>
+                </div>
+                <div>
+                    <h4 style="color: var(--sand);">visit studio</h4>
+                    <p>21 Liberty St, Lahore<br>wed–sat 11am–7pm</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Noor Fabrics — demo. all fabrics shown are real, thoughts are dimensional.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function () {
+            document.getElementById('mobileNav').classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>
